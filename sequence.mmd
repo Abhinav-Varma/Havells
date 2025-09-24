@@ -1,0 +1,15 @@
+sequenceDiagram
+participant Client
+participant API as API Gateway
+participant Config as Config Service
+participant Ledger as Ledger
+participant Worker as Connector Worker
+participant Audit as Audit Service
+Client->>API: Register client
+API->>Config: Save client config
+Config-->>API: Ack
+Client->>API: Initiate payment
+API->>Ledger: Create reservation
+API->>Worker: Publish payment_initiated
+Worker->>Ledger: Commit / Release reservation
+Worker->>Audit: Log event

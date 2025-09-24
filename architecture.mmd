@@ -1,0 +1,9 @@
+graph LR
+Client --> API[API Gateway]
+API --> Config[Client Config Store]
+API --> Ledger[Ledger DB]
+API --> EventBus[Event Bus]
+EventBus --> Worker[Connector Worker]
+Worker --> Ledger
+Worker --> Audit[Audit Service]
+Audit --> Storage[Audit Destination]

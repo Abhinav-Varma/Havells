@@ -1,0 +1,1 @@
+# See previous code for ConnectorWorker class
